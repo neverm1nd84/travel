@@ -159,7 +159,6 @@ section.block { display: flex; flex-direction: column; gap: 8px; }
   var G = function (q) { return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q); };
 
   var PHASE = {
-    air:  { label: "공항 호텔", cls: "air", color: "var(--air)", soft: "var(--air-soft)" },
     rel:  { label: "친척집 (Centennial Park)", cls: "rel", color: "var(--rel)", soft: "var(--rel-soft)" },
     sofitel: { label: "소피텔 (달링하버)", cls: "", color: "var(--accent)", soft: "var(--accent-soft)" },
     sebel: { label: "더 세벨 (더 록스)", cls: "ind", color: "var(--ind)", soft: "var(--ind-soft)" },
@@ -168,24 +167,22 @@ section.block { display: flex; flex-direction: column; gap: 8px; }
 
   /* 하루 단위 일정. withRel: 친척 차량/동행을 추천하는 날 */
   var DAYS = [
-    { date: "2026-12-29", ph: "air", title: "시드니 도착", stay: "노보텔 에어포트 (Wolli Creek)",
-      lead: "KE 401이 08:00에 출발해 20:05에 도착합니다. 입국 후 바로 호텔에서 쉽니다.",
-      spots: [
-        { n: "시드니 공항 입국", d: "입국심사와 수하물 수령. 공항 안에서 eSIM이나 SIM을 개통해 두면 편합니다.", q: "Sydney Airport International Terminal" },
-        { n: "노보텔 시드니 인터내셔널 에어포트", d: "공항역에서 기차로 한 정거장 거리(Wolli Creek). 짐을 풀고 일찍 취침.", q: "Novotel Sydney International Airport" }
-      ],
-      lunch: [{ n: "기내식", d: "점심은 비행 중에 해결합니다.", q: "" }],
-      dinner: [
-        { n: "Discovery Point (Wolli Creek)", d: "호텔에서 걸어갈 수 있는 쇼핑몰과 식당가. 늦은 시간에는 카페와 간단한 식사 위주.", q: "Discovery Point Wolli Creek restaurants" },
-        { n: "호텔 룸서비스 / 배달", d: "20:05 도착이라 피곤하면 Uber Eats로 해결해도 됩니다.", q: "" }
-      ],
-      tip: "시드니는 한국보다 2시간 빠릅니다(여름시간). 도착 날은 일정 없이 쉬고, 다음 날 아침 일찍 일어나 시차를 맞춥니다." },
-
-    { date: "2026-12-30", ph: "rel", title: "친척집 입성, 센테니얼 파크", stay: "친척집 · 10 Furber Rd, Centennial Park",
-      lead: "11:00에 노보텔을 체크아웃하고 친척집으로 이동합니다. 오후는 집 앞 공원에서 가볍게 보냅니다.",
+    { date: "2026-12-29", ph: "rel", title: "시드니 도착, 친척집으로", stay: "친척집 · 10 Furber Rd, Centennial Park",
+      lead: "KE 401이 08:00에 출발해 20:05에 도착합니다. 입국 후 친척 픽업이나 택시로 바로 친척집에 갑니다.",
       withRel: true,
       spots: [
-        { n: "친척집 이동", d: "친척이 픽업해 주면 가장 편합니다. 아니면 Uber로 약 25분.", q: "10 Furber Rd, Centennial Park NSW 2021" },
+        { n: "시드니 공항 입국", d: "입국심사와 수하물 수령에 45~90분 걸립니다. 공항 안에서 eSIM이나 SIM을 개통해 두면 편합니다.", q: "Sydney Airport International Terminal" },
+        { n: "친척집으로 이동", d: "친척이 픽업해 주면 가장 편하고 부스터 문제도 해결됩니다. 택시는 야간 A$45~65, 20~30분 걸리고 도착은 22시 전후입니다.", q: "10 Furber Rd, Centennial Park NSW 2021" }
+      ],
+      lunch: [{ n: "기내식", d: "점심은 비행 중에 해결합니다.", q: "" }],
+      dinner: [{ n: "기내식 또는 공항에서 간단히", d: "늦게 도착하므로 기내식으로 먹거나 공항에서 간단히 해결합니다.", q: "" }],
+      tip: "늦은 도착을 친척에게 미리 알려 두세요. 택시나 차량 호출을 쓸 경우를 대비해 휴대용 부스터와 친척집 주소 캡처본을 준비합니다." },
+
+    { date: "2026-12-30", ph: "rel", title: "센테니얼 파크 산책", stay: "친척집",
+      lead: "시차 적응이 먼저입니다. 오전은 쉬고 오후에 집 앞 공원을 가볍게 걷습니다.",
+      withRel: true,
+      spots: [
+        { n: "동네 마트에서 장보기", d: "물, 간식, 선크림을 사 둡니다. 마트 위치는 친척에게 물어보세요.", q: "Woolworths near Centennial Park Sydney" },
         { n: "Centennial Parklands", d: "시드니 도심 한가운데의 큰 공원. 연못에서 오리와 새를 보고 잔디에서 놉니다. 윤이가 뛰어놀기 좋습니다.", q: "Centennial Park Sydney" },
         { n: "Moore Park · Entertainment Quarter", d: "공원 옆 식당가와 놀이 공간. 더우면 이곳 실내로 이동.", q: "Entertainment Quarter Moore Park" }
       ],
@@ -461,8 +458,7 @@ section.block { display: flex; flex-direction: column; gap: 8px; }
   ];
 
   var STAYS = [
-    { name: "노보텔 시드니 인터내셔널 에어포트", dates: "12/29 – 12/30 (1박)", addr: "22 Levey St, Wolli Creek NSW 2205", cin: "14:00", cout: "11:00", ph: "+61 2 9518 2000", note: "현장 잔금 34.25 AUD", q: "Novotel Sydney International Airport", c: "air" },
-    { name: "친척집", dates: "12/30 – 1/9 (10박)", addr: "10 Furber Rd, Centennial Park NSW 2021", cin: "", cout: "", ph: "", note: "", q: "10 Furber Rd, Centennial Park NSW 2021", c: "rel" },
+    { name: "친척집", dates: "12/29 – 1/9 (11박)", addr: "10 Furber Rd, Centennial Park NSW 2021", cin: "", cout: "", ph: "", note: "12/29 공항 도착 후 22시 전후 입실 예정 (노보텔 예약은 취소함)", q: "10 Furber Rd, Centennial Park NSW 2021", c: "rel" },
     { name: "소피텔 시드니 달링하버", dates: "1/9 – 1/12 (3박)", addr: "12 Darling Dr, Sydney NSW 2000", cin: "15:00", cout: "11:00", ph: "+61 2 8388 8888", note: "현장 결제 720.80 AUD · 도착 전날 18:00까지 무료 취소", q: "Sofitel Sydney Darling Harbour", c: "sofitel" },
     { name: "더 세벨 키웨스트 스위트 시드니", dates: "1/12 – 1/15 (3박)", addr: "98 Gloucester St, The Rocks NSW 2000", cin: "14:00", cout: "10:00", ph: "+61 2 9240 6000", note: "현장 결제 1,424 AUD · 도착 전날 18:00까지 무료 취소 · 하버 전망 객실", q: "The Sebel Quay West Suites Sydney", c: "sebel" }
   ];
@@ -475,7 +471,7 @@ section.block { display: flex; flex-direction: column; gap: 8px; }
   var INFO = [
     { h: "날씨와 자외선", p: ["12~1월은 한여름입니다. 낮 평균 25~30도, 가끔 35도를 넘는 날이 있습니다.", "자외선이 한국보다 훨씬 강합니다. SPF50+ 선크림, 모자, 선글라스, 물병이 기본입니다.", "갑자기 소나기가 올 수 있으니 얇은 우비를 챙기세요."] },
     { h: "윤이 (만 5세, 110cm)", p: ["카시트: 호주(NSW)는 만 7세 미만 아이에게 승인된 어린이 보호장치를 의무로 합니다. 만 4세 이상, 키 110cm이면 등받이 있는 부스터 시트가 해당합니다. 친척 차량이나 렌터카를 탈 때 반드시 필요하니 친척에게 미리 부탁하거나 접이식·휴대용 부스터를 챙기세요.", "입장권: 동물원·아쿠아리움·와일드라이프 등 대부분 어린이 요금(보통 만 3~15세, 일부 만 4~15세)이 적용됩니다. 가족 패키지(Family ticket)가 더 싼 곳이 많으니 온라인 예매에서 비교하세요.", "놀이기구: 루나파크 등은 키 제한이 있습니다. 110cm는 어린이용과 일부 중간 난이도 기구까지 탈 수 있는 정도라, 가기 전 공식 사이트의 기구별 키 기준을 확인하세요.", "물놀이: 해변에서는 한 팔 거리 안에 두고, 얕은 물에서도 구명조끼를 권합니다.", "식당: 대부분 12세 이하 키즈메뉴(약 A$10~15)가 있습니다."] },
-    { h: "교통", p: ["어른은 신용카드나 휴대폰 결제를 단말기에 대면 기차·버스·페리를 탈 수 있습니다(Opal 카드 대신). 같은 카드나 기기로 찍어야 일일 상한이 합산되고, 일요일은 하루 요금 상한이 더 낮습니다.", "윤이는 만 4~15세라 어린이(반값) 요금 대상입니다. 카드 탭은 성인 요금으로 계산되니, 어린이 요금을 받으려면 어린이 Opal 카드나 Opal 싱글 트립 티켓을 써야 합니다. 구입처는 역 창구에서 확인하세요(만 3세 이하는 무료).", "Uber 등 차량 호출을 쓸 때도 카시트 규정은 같습니다. 앱에 어린이 카시트 옵션이 있는지 확인하고 없으면 부스터를 지참하세요.", "공휴일(1/1)은 일요일 시간표로 운행합니다."] },
+    { h: "교통", p: ["어른은 신용카드나 휴대폰 결제를 단말기에 대면 기차·버스·페리를 탈 수 있습니다(Opal 카드 대신). 같은 카드나 기기로 찍어야 일일 상한이 합산되고, 일요일은 하루 요금 상한이 더 낮습니다.", "윤이는 만 4~15세라 어린이(반값) 요금 대상입니다. 카드 탭은 성인 요금으로 계산되니, 어린이 요금을 받으려면 어린이 Opal 카드나 Opal 싱글 트립 티켓을 써야 합니다. 구입처는 역 창구에서 확인하세요(만 3세 이하는 무료).", "Uber 등 차량 호출을 쓸 때도 카시트 규정은 같습니다. 앱에 어린이 카시트 옵션이 있는지 확인하고 없으면 부스터를 지참하세요.", "공항에서 친척집까지 택시는 야간 기준 약 A$45~65입니다. 22시 이후에는 야간 요금이 붙고 공항 승차장 이용료(약 A$5)가 더해집니다. 정확한 요금은 앱 견적으로 확인하세요.", "공휴일(1/1)은 일요일 시간표로 운행합니다."] },
     { h: "해변 안전", p: ["반드시 빨간색·노란색 깃발 사이에서만 수영하세요. 깃발이 없는 곳은 들어가지 않습니다.", "이안류(바다로 끌려가는 물살)를 만나면 해변과 나란한 방향으로 헤엄쳐 빠져나옵니다.", "바위 위나 절벽 끝에서 사진을 찍지 마세요. 사고가 잦습니다."] },
     { h: "돈과 결제", p: ["통화는 호주 달러(AUD). 대부분 카드나 휴대폰 결제가 가능하고 현금은 거의 필요 없습니다.", "팁 문화가 없습니다. 식당 서비스에 만족하면 10% 정도 자유롭게 주면 됩니다.", "일부 가게는 공휴일에 10~15%의 할증(Surcharge)을 붙입니다."] },
     { h: "준비물과 규정", p: ["전압 230V, 콘센트는 Type I(비스듬한 날 3개). 한국용 멀티어댑터를 챙기세요.", "입국 서류(ETA)는 '준비물' 탭에 정리했습니다.", "음식물, 과일, 씨앗류, 나무 제품은 입국 시 신고 대상입니다. 걸리면 벌금이 큽니다.", "여행자보험과 해외 데이터 로밍 또는 eSIM을 미리 준비하세요."] },
@@ -487,7 +483,6 @@ section.block { display: flex; flex-direction: column; gap: 8px; }
 
   /* 성인 1인 기준 예상 식비 (AUD, 음료 제외). [하한, 상한] 상한이 없으면 null */
   var BUD = {
-    "Discovery Point (Wolli Creek)": [15, 30], "호텔 룸서비스 / 배달": [20, 40],
     "Centennial Homestead": [20, 30], "Entertainment Quarter 식당가": [15, 30],
     "친척과 도시락 피크닉": [10, 20],
     "Hurricane's Grill Bondi": [30, 50], "Gelato Messina Bondi": [6, 10],
@@ -631,7 +626,7 @@ section.block { display: flex; flex-direction: column; gap: 8px; }
     var shown = 0;
     DAYS.forEach(function (day, i) {
       if (f === "rel" && day.ph !== "rel") return;
-      if (f === "city" && day.ph !== "sofitel" && day.ph !== "sebel" && day.ph !== "home" && day.ph !== "air") return;
+      if (f === "city" && day.ph !== "sofitel" && day.ph !== "sebel" && day.ph !== "home") return;
       var all = day.lunch.map(function (m) { return { m: m, t: "점심" }; }).concat(day.dinner.map(function (m) { return { m: m, t: "저녁" }; }))
         .filter(function (x) { return x.m.q && (!state.priceFilter || (BUD[x.m.n] && tier(BUD[x.m.n]) === state.priceFilter)); });
       if (!all.length) return;
@@ -680,7 +675,8 @@ section.block { display: flex; flex-direction: column; gap: 8px; }
     { h: "입국 전 정리", items: [
       ["입국 신고서와 검역 신고", "과일, 육류, 유제품, 씨앗, 나무 제품을 갖고 있으면 반드시 신고합니다."],
       ["대한항공 온라인 체크인", "출발 24시간 전부터. 좌석을 가족 붙여서 확인."],
-      ["집 정리와 공항 이동 계획", "12/29 08:00 출발이므로 공항 도착은 05:00 전후."]
+      ["집 정리와 공항 이동 계획", "12/29 08:00 출발이므로 공항 도착은 05:00 전후."],
+      ["12/29 밤 친척집 이동 확정", "22시 넘어 도착합니다. 친척 픽업이 가능한지 묻고, 안 되면 택시 후보와 부스터 시트를 준비."]
     ] },
     { h: "미리 예약하면 좋은 것", items: [
       ["타롱가 동물원 · 페더데일 · SEA LIFE 입장권", "온라인 예매와 가족 패키지가 더 쌉니다."],
